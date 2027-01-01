@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "enderdev:uh60_blackhawk",
+      "materials": { "default": "entity_alphatest" },
+      "textures": {
+        "default": "textures/entity/uh60_blackhawk"
+      },
+      "geometry": {
+        "default": "geometry.uh60_blackhawk"
+      },
+      "animations": {
+        "doors": "animation.uh60.door_open",
+        "rotor": "animation.uh60.rotor_spin",
+        "tail": "animation.uh60.tail_rotor_spin",
+        "hover": "animation.uh60.idle_hover",
+        "general": "controller.animation.uh60.general"
+      },
+      "scripts": {
+        "animate": ["general"]
+      },
+      "spawn_egg": {
+        "base_color": "#2c3e2f",
+        "overlay_color": "#5c6b5e"
+      },
+      "render_controllers": ["controller.render.default"],
+      "enable_attachables": false
+    }
+  }
+}

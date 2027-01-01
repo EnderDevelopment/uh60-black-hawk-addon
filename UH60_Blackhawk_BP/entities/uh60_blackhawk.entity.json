@@ -1,0 +1,64 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "enderdev:uh60_blackhawk",
+      "is_spawnable": true,
+      "is_summonable": true
+    },
+    "component_groups": {
+      "uh60:door_closed": { "minecraft:variant": { "value": 0 } },
+      "uh60:door_open": { "minecraft:variant": { "value": 1 } }
+    },
+    "components": {
+      "minecraft:type_family": { "family": ["uh60", "helicopter", "mob"] },
+      "minecraft:health": { "value": 150, "max": 150 },
+      "minecraft:collision_box": { "width": 2.6, "height": 2.4 },
+      "minecraft:rideable": {
+        "seat_count": 2,
+        "family_types": ["player"],
+        "interact_text": "action.interact.ride_uh60",
+        "seats": [
+          { "position": [0.0, 1.1, 0.3], "lock_rider_rotation": false },
+          { "position": [0.9, 1.1, -0.9], "lock_rider_rotation": false }
+        ]
+      },
+      "minecraft:input_ground_controlled": {},
+      "minecraft:physics": {},
+      "minecraft:pushable": { "is_pushable": false },
+      "minecraft:knockback_resistance": { "value": 1.0 },
+      "minecraft:movement": { "value": 0.35 },
+      "minecraft:underwater_movement": { "value": 0.1 },
+      "minecraft:breathable": { "breathes_water": true },
+      "minecraft:leashable": {},
+      "minecraft:despawn": { "despawn_from_distance": {} },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": { "event": "uh60:toggle_door", "target": "self" },
+            "interact_text": "action.interact.toggle_door",
+            "play_sounds": "uh60.door",
+            "swing": false
+          }
+        ]
+      },
+      "minecraft:balloonable": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": { "component_groups": ["uh60:door_closed"] }
+      },
+      "uh60:toggle_door": {
+        "sequence": [
+          {
+            "filters": { "test": "has_component", "value": "minecraft:variant", "operator": "==", "subject": "self" },
+            "randomize": [
+              { "weight": 50, "add": { "component_groups": ["uh60:door_open"] }, "remove": { "component_groups": ["uh60:door_closed"] } },
+              { "weight": 50, "add": { "component_groups": ["uh60:door_closed"] }, "remove": { "component_groups": ["uh60:door_open"] } }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

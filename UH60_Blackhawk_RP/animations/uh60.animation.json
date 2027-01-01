@@ -1,0 +1,53 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.uh60.door_open": {
+      "loop": true,
+      "animation_length": 0.5,
+      "bones": {
+        "left_door": {
+          "position": { "0.0": [0, 0, 0], "0.5": [-1.1, 0, 0] }
+        },
+        "right_door": {
+          "position": { "0.0": [0, 0, 0], "0.5": [1.1, 0, 0] }
+        }
+      }
+    },
+    "animation.uh60.rotor_spin": {
+      "loop": true,
+      "animation_length": 0.125,
+      "bones": {
+        "main_rotor": { "rotation": { "0.0": [0, 0, 0], "0.125": [0, 1440, 0] } }
+      }
+    },
+    "animation.uh60.tail_rotor_spin": {
+      "loop": true,
+      "animation_length": 0.125,
+      "bones": {
+        "tail_rotor": { "rotation": { "0.0": [0, 0, 0], "0.125": [0, 0, 2160] } }
+      }
+    },
+    "animation.uh60.idle_hover": {
+      "loop": true,
+      "animation_length": 3,
+      "bones": {
+        "body": { "position": { "0.0": [0, 0, 0], "1.5": [0, 0.35, 0], "3.0": [0, 0, 0] } }
+      }
+    }
+  },
+  "animation_controllers": {
+    "controller.animation.uh60.general": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": ["rotor", "tail", "hover"],
+          "transitions": [{ "doors": "query.variant == 1" }]
+        },
+        "doors": {
+          "animations": ["doors", "rotor", "tail", "hover"],
+          "transitions": [{ "default": "query.variant == 0" }]
+        }
+      }
+    }
+  }
+}

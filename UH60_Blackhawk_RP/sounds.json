@@ -1,0 +1,13 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "enderdev:uh60_blackhawk": {
+        "volume": 1.0,
+        "pitch": [0.95, 1.05],
+        "ambient": { "sound": "uh60.rotor_loop" },
+        "hurt": { "sound": "uh60.door_close" },
+        "death": { "sound": "uh60.engine_start" }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "uh60.rotor_loop": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/entity/uh60/rotor_loop",
+          "stream": true,
+          "volume": 1.0,
+          "load_on_low_memory": true
+        }
+      ]
+    },
+    "uh60.door_open": {
+      "category": "neutral",
+      "sounds": ["sounds/entity/uh60/door_open"]
+    },
+    "uh60.door_close": {
+      "category": "neutral",
+      "sounds": ["sounds/entity/uh60/door_close"]
+    },
+    "uh60.engine_start": {
+      "category": "neutral",
+      "sounds": ["sounds/entity/uh60/engine_start"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.uh60.general": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": ["rotor", "tail"],
+          "transitions": [
+            { "doors_open": "query.variant == 1" }
+          ]
+        },
+        "doors_open": {
+          "animations": ["doors", "rotor", "tail"],
+          "transitions": [
+            { "default": "query.variant == 0" }
+          ]
+        }
+      }
+    }
+  }
+}
